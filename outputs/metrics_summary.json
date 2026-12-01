@@ -1,0 +1,1059 @@
+{
+  "dataset": {
+    "n_rows": 10000,
+    "dropped_columns": {
+      "Year": "zero variance (constant value 2025)",
+      "CustomerId": "identifier (no predictive / analytical signal; leakage & PII risk)",
+      "Surname": "identifier (no predictive / analytical signal; leakage & PII risk)"
+    },
+    "thresholds": {
+      "balance_nonzero_median": 119839.69,
+      "balance_p75_full_dataset": 127644.24
+    },
+    "segment_rules": {
+      "AgeGroup": "<30: age<=29 | 30-45 | 46-60 | 60+: age>=61",
+      "CreditScoreBand": "Low <580 | Medium 580-739 | High >=740",
+      "TenureGroup": "New 0-2 | Mid-term 3-6 | Long-term 7-10",
+      "BalanceSegment": "Zero ==0 | Low 0<x<=median(non-zero) | High >median(non-zero)",
+      "HighValueFlag": "Balance >= 75th percentile of full dataset",
+      "ProductsPerTenure": "NumOfProducts / (Tenure + 1)",
+      "BalanceToSalaryRatio": "Balance / EstimatedSalary"
+    }
+  },
+  "overall": {
+    "n_customers": 10000,
+    "n_churned": 2037,
+    "n_retained": 7963,
+    "churn_rate": 0.2037,
+    "total_balance_eur": 764858892.88,
+    "balance_at_risk_eur": 185588094.63,
+    "balance_at_risk_pct": 0.242644,
+    "avg_balance_churned_eur": 91108.54,
+    "avg_balance_retained_eur": 72745.3
+  },
+  "segments": {
+    "Geography": {
+      "France": {
+        "customers": 5014,
+        "churned": 810,
+        "churned_balance_eur": 57666164.54,
+        "size_share": 0.5014,
+        "churn_rate": 0.161548,
+        "churn_contribution_share": 0.397644,
+        "churned_balance_share": 0.310721,
+        "lift_vs_overall": 0.793067
+      },
+      "Spain": {
+        "customers": 2477,
+        "churned": 413,
+        "churned_balance_eur": 29948014.56,
+        "size_share": 0.2477,
+        "churn_rate": 0.166734,
+        "churn_contribution_share": 0.202749,
+        "churned_balance_share": 0.161368,
+        "lift_vs_overall": 0.818527
+      },
+      "Germany": {
+        "customers": 2509,
+        "churned": 814,
+        "churned_balance_eur": 97973915.53,
+        "size_share": 0.2509,
+        "churn_rate": 0.324432,
+        "churn_contribution_share": 0.399607,
+        "churned_balance_share": 0.527911,
+        "lift_vs_overall": 1.592695
+      }
+    },
+    "AgeGroup": {
+      "<30": {
+        "customers": 1641,
+        "churned": 124,
+        "churned_balance_eur": 12448473.13,
+        "size_share": 0.1641,
+        "churn_rate": 0.075564,
+        "churn_contribution_share": 0.060874,
+        "churned_balance_share": 0.067076,
+        "lift_vs_overall": 0.370956
+      },
+      "30-45": {
+        "customers": 6248,
+        "churned": 956,
+        "churned_balance_eur": 87399241.03,
+        "size_share": 0.6248,
+        "churn_rate": 0.153009,
+        "churn_contribution_share": 0.469318,
+        "churned_balance_share": 0.470931,
+        "lift_vs_overall": 0.751149
+      },
+      "46-60": {
+        "customers": 1647,
+        "churned": 842,
+        "churned_balance_eur": 75172453.58,
+        "size_share": 0.1647,
+        "churn_rate": 0.511233,
+        "churn_contribution_share": 0.413353,
+        "churned_balance_share": 0.40505,
+        "lift_vs_overall": 2.509733
+      },
+      "60+": {
+        "customers": 464,
+        "churned": 115,
+        "churned_balance_eur": 10567926.89,
+        "size_share": 0.0464,
+        "churn_rate": 0.247845,
+        "churn_contribution_share": 0.056456,
+        "churned_balance_share": 0.056943,
+        "lift_vs_overall": 1.216715
+      }
+    },
+    "CreditScoreBand": {
+      "Low": {
+        "customers": 2362,
+        "churned": 520,
+        "churned_balance_eur": 47116752.93,
+        "size_share": 0.2362,
+        "churn_rate": 0.220152,
+        "churn_contribution_share": 0.255277,
+        "churned_balance_share": 0.253878,
+        "lift_vs_overall": 1.080768
+      },
+      "Medium": {
+        "customers": 5759,
+        "churned": 1137,
+        "churned_balance_eur": 102982649.54,
+        "size_share": 0.5759,
+        "churn_rate": 0.19743,
+        "churn_contribution_share": 0.558174,
+        "churned_balance_share": 0.554899,
+        "lift_vs_overall": 0.96922
+      },
+      "High": {
+        "customers": 1879,
+        "churned": 380,
+        "churned_balance_eur": 35488692.16,
+        "size_share": 0.1879,
+        "churn_rate": 0.202235,
+        "churn_contribution_share": 0.186549,
+        "churned_balance_share": 0.191223,
+        "lift_vs_overall": 0.992809
+      }
+    },
+    "TenureGroup": {
+      "New": {
+        "customers": 2496,
+        "churned": 528,
+        "churned_balance_eur": 46924795.42,
+        "size_share": 0.2496,
+        "churn_rate": 0.211538,
+        "churn_contribution_share": 0.259205,
+        "churned_balance_share": 0.252844,
+        "lift_vs_overall": 1.03848
+      },
+      "Mid-term": {
+        "customers": 3977,
+        "churned": 821,
+        "churned_balance_eur": 73678183.53,
+        "size_share": 0.3977,
+        "churn_rate": 0.206437,
+        "churn_contribution_share": 0.403044,
+        "churned_balance_share": 0.396998,
+        "lift_vs_overall": 1.013436
+      },
+      "Long-term": {
+        "customers": 3527,
+        "churned": 688,
+        "churned_balance_eur": 64985115.68,
+        "size_share": 0.3527,
+        "churn_rate": 0.195067,
+        "churn_contribution_share": 0.337752,
+        "churned_balance_share": 0.350158,
+        "lift_vs_overall": 0.957617
+      }
+    },
+    "BalanceSegment": {
+      "Zero-balance": {
+        "customers": 3617,
+        "churned": 500,
+        "churned_balance_eur": 0.0,
+        "size_share": 0.3617,
+        "churn_rate": 0.138236,
+        "churn_contribution_share": 0.245459,
+        "churned_balance_share": 0.0,
+        "lift_vs_overall": 0.678626
+      },
+      "Low-balance": {
+        "customers": 3192,
+        "churned": 766,
+        "churned_balance_eur": 74784498.93,
+        "size_share": 0.3192,
+        "churn_rate": 0.239975,
+        "churn_contribution_share": 0.376043,
+        "churned_balance_share": 0.40296,
+        "lift_vs_overall": 1.17808
+      },
+      "High-balance": {
+        "customers": 3191,
+        "churned": 771,
+        "churned_balance_eur": 110803595.7,
+        "size_share": 0.3191,
+        "churn_rate": 0.241617,
+        "churn_contribution_share": 0.378498,
+        "churned_balance_share": 0.59704,
+        "lift_vs_overall": 1.186142
+      }
+    }
+  },
+  "high_value": {
+    "definition": "HighValueFlag = Balance >= 75th percentile of full dataset",
+    "n_high_value": 2500,
+    "high_value_churn_rate": 0.2368,
+    "non_high_value_churn_rate": 0.192667,
+    "high_value_churn_ratio": 1.162494,
+    "high_value_vs_rest_rate_ratio": 1.229066,
+    "high_value_share_of_churners": 0.290623,
+    "high_value_share_of_churned_balance": 0.477697
+  },
+  "salary_vs_balance": {
+    "churn_rate_by_salary_quartile": {
+      "Q1": 0.2,
+      "Q2": 0.198,
+      "Q3": 0.2012,
+      "Q4": 0.2156
+    },
+    "salary_quartile_rate_spread_pp": 1.76,
+    "churn_rate_by_balance_segment": {
+      "Zero-balance": 0.138236,
+      "Low-balance": 0.239975,
+      "High-balance": 0.241617
+    },
+    "balance_segment_rate_spread_pp": 10.338,
+    "median_salary_churned_eur": 102460.84,
+    "median_salary_retained_eur": 99645.04,
+    "median_balance_churned_eur": 109349.29,
+    "median_balance_retained_eur": 92072.68,
+    "median_balance_to_salary_churned": 0.8871,
+    "median_balance_to_salary_retained": 0.703392
+  },
+  "geographic_risk_index": {
+    "France": {
+      "churn_rate": 0.161548,
+      "geographic_risk_index": 0.793067,
+      "customer_share": 0.5014,
+      "share_of_churners": 0.397644,
+      "share_of_churned_balance": 0.310721,
+      "churned_balance_eur": 57666164.54
+    },
+    "Spain": {
+      "churn_rate": 0.166734,
+      "geographic_risk_index": 0.818527,
+      "customer_share": 0.2477,
+      "share_of_churners": 0.202749,
+      "share_of_churned_balance": 0.161368,
+      "churned_balance_eur": 29948014.56
+    },
+    "Germany": {
+      "churn_rate": 0.324432,
+      "geographic_risk_index": 1.592695,
+      "customer_share": 0.2509,
+      "share_of_churners": 0.399607,
+      "share_of_churned_balance": 0.527911,
+      "churned_balance_eur": 97973915.53
+    }
+  },
+  "engagement_drop": {
+    "overall": {
+      "active_churn_rate": 0.142691,
+      "inactive_churn_rate": 0.268509,
+      "engagement_drop_indicator": 1.881755,
+      "gap_pp": 12.582
+    },
+    "by_geography": {
+      "France": {
+        "active_churn_rate": 0.115014,
+        "inactive_churn_rate": 0.211308,
+        "engagement_drop_indicator": 1.837248,
+        "gap_pp": 9.629
+      },
+      "Spain": {
+        "active_churn_rate": 0.10747,
+        "inactive_churn_rate": 0.233476,
+        "engagement_drop_indicator": 2.17249,
+        "gap_pp": 12.601
+      },
+      "Germany": {
+        "active_churn_rate": 0.237179,
+        "inactive_churn_rate": 0.410785,
+        "engagement_drop_indicator": 1.731959,
+        "gap_pp": 17.361
+      }
+    },
+    "by_age_group": {
+      "<30": {
+        "active_churn_rate": 0.053763,
+        "inactive_churn_rate": 0.098259,
+        "engagement_drop_indicator": 1.827612,
+        "gap_pp": 4.45
+      },
+      "30-45": {
+        "active_churn_rate": 0.111725,
+        "inactive_churn_rate": 0.193121,
+        "engagement_drop_indicator": 1.728544,
+        "gap_pp": 8.14
+      },
+      "46-60": {
+        "active_churn_rate": 0.353488,
+        "inactive_churn_rate": 0.683609,
+        "engagement_drop_indicator": 1.933893,
+        "gap_pp": 33.012
+      },
+      "60+": {
+        "active_churn_rate": 0.112,
+        "inactive_churn_rate": 0.820225,
+        "engagement_drop_indicator": 7.323435,
+        "gap_pp": 70.822
+      }
+    }
+  },
+  "demographics": {
+    "gender": {
+      "Female": {
+        "customers": 4543,
+        "churned": 1139,
+        "churned_balance_eur": 101412732.23,
+        "size_share": 0.4543,
+        "churn_rate": 0.250715,
+        "churn_contribution_share": 0.559156,
+        "churned_balance_share": 0.54644,
+        "lift_vs_overall": 1.230807
+      },
+      "Male": {
+        "customers": 5457,
+        "churned": 898,
+        "churned_balance_eur": 84175362.4,
+        "size_share": 0.5457,
+        "churn_rate": 0.164559,
+        "churn_contribution_share": 0.440844,
+        "churned_balance_share": 0.45356,
+        "lift_vs_overall": 0.807851
+      }
+    },
+    "gender_gap_pp_female_minus_male": 8.616,
+    "gender_by_geography_churn_rate": {
+      "France": {
+        "Female": 0.20345,
+        "Male": 0.127134
+      },
+      "Spain": {
+        "Female": 0.212121,
+        "Male": 0.131124
+      },
+      "Germany": {
+        "Female": 0.375524,
+        "Male": 0.278116
+      }
+    },
+    "geography_x_age": {
+      "churn_rate": {
+        "France": {
+          "<30": 0.051963,
+          "30-45": 0.118687,
+          "46-60": 0.457944,
+          "60+": 0.199134
+        },
+        "Spain": {
+          "<30": 0.079404,
+          "30-45": 0.12516,
+          "46-60": 0.406566,
+          "60+": 0.208333
+        },
+        "Germany": {
+          "<30": 0.126344,
+          "30-45": 0.252957,
+          "46-60": 0.673307,
+          "60+": 0.389381
+        }
+      },
+      "customers": {
+        "France": {
+          "<30": 866,
+          "30-45": 3168,
+          "46-60": 749,
+          "60+": 231
+        },
+        "Spain": {
+          "<30": 403,
+          "30-45": 1558,
+          "46-60": 396,
+          "60+": 120
+        },
+        "Germany": {
+          "<30": 372,
+          "30-45": 1522,
+          "46-60": 502,
+          "60+": 113
+        }
+      },
+      "peak_cell": {
+        "geography": "Germany",
+        "age_group": "46-60",
+        "churn_rate": 0.673307
+      }
+    },
+    "financial_stability": {
+      "credit_band_x_balance_segment_churn_rate": {
+        "Low": {
+          "Zero-balance": 0.143021,
+          "Low-balance": 0.28,
+          "High-balance": 0.251638
+        },
+        "Medium": {
+          "Zero-balance": 0.136842,
+          "Low-balance": 0.22449,
+          "High-balance": 0.239624
+        },
+        "High": {
+          "Zero-balance": 0.136294,
+          "Low-balance": 0.239669,
+          "High-balance": 0.235105
+        }
+      },
+      "has_credit_card": {
+        "0": {
+          "customers": 2945,
+          "churned": 613,
+          "churned_balance_eur": 56352800.17,
+          "size_share": 0.2945,
+          "churn_rate": 0.208149,
+          "churn_contribution_share": 0.300933,
+          "churned_balance_share": 0.303644,
+          "lift_vs_overall": 1.021843
+        },
+        "1": {
+          "customers": 7055,
+          "churned": 1424,
+          "churned_balance_eur": 129235294.46,
+          "size_share": 0.7055,
+          "churn_rate": 0.201843,
+          "churn_contribution_share": 0.699067,
+          "churned_balance_share": 0.696356,
+          "lift_vs_overall": 0.990882
+        }
+      },
+      "num_of_products": {
+        "1": {
+          "customers": 5084,
+          "churned": 1409,
+          "churned_balance_eur": 129668607.08,
+          "size_share": 0.5084,
+          "churn_rate": 0.277144,
+          "churn_contribution_share": 0.691703,
+          "churned_balance_share": 0.69869,
+          "lift_vs_overall": 1.36055
+        },
+        "2": {
+          "customers": 4590,
+          "churned": 348,
+          "churned_balance_eur": 31407820.29,
+          "size_share": 0.459,
+          "churn_rate": 0.075817,
+          "churn_contribution_share": 0.170839,
+          "churned_balance_share": 0.169234,
+          "lift_vs_overall": 0.372199
+        },
+        "3": {
+          "customers": 266,
+          "churned": 220,
+          "churned_balance_eur": 18887679.16,
+          "size_share": 0.0266,
+          "churn_rate": 0.827068,
+          "churn_contribution_share": 0.108002,
+          "churned_balance_share": 0.101772,
+          "lift_vs_overall": 4.060224
+        },
+        "4": {
+          "customers": 60,
+          "churned": 60,
+          "churned_balance_eur": 5623988.1,
+          "size_share": 0.006,
+          "churn_rate": 1.0,
+          "churn_contribution_share": 0.029455,
+          "churned_balance_share": 0.030304,
+          "lift_vs_overall": 4.90918
+        }
+      }
+    }
+  },
+  "statistical_tests": {
+    "chi_square": {
+      "Geography": {
+        "chi2": 301.2553,
+        "dof": 2,
+        "p_value": 3.83e-66,
+        "cramers_v": 0.1736,
+        "significant": true,
+        "min_expected_count": 504.56
+      },
+      "Gender": {
+        "chi2": 112.9186,
+        "dof": 1,
+        "p_value": 2.248e-26,
+        "cramers_v": 0.1063,
+        "significant": true,
+        "min_expected_count": 925.41
+      },
+      "AgeGroup": {
+        "chi2": 1230.9603,
+        "dof": 3,
+        "p_value": 1.405e-266,
+        "cramers_v": 0.3509,
+        "significant": true,
+        "min_expected_count": 94.52
+      },
+      "CreditScoreBand": {
+        "chi2": 5.3622,
+        "dof": 2,
+        "p_value": 0.06849,
+        "cramers_v": 0.0232,
+        "significant": false,
+        "min_expected_count": 382.75
+      },
+      "TenureGroup": {
+        "chi2": 2.7498,
+        "dof": 2,
+        "p_value": 0.2529,
+        "cramers_v": 0.0166,
+        "significant": false,
+        "min_expected_count": 508.44
+      },
+      "BalanceSegment": {
+        "chi2": 149.7395,
+        "dof": 2,
+        "p_value": 3.051e-33,
+        "cramers_v": 0.1224,
+        "significant": true,
+        "min_expected_count": 650.01
+      },
+      "NumOfProducts": {
+        "chi2": 1503.6294,
+        "dof": 3,
+        "p_value": 0.0,
+        "cramers_v": 0.3878,
+        "significant": true,
+        "min_expected_count": 12.22
+      },
+      "IsActiveMember": {
+        "chi2": 242.9853,
+        "dof": 1,
+        "p_value": 8.786e-55,
+        "cramers_v": 0.1559,
+        "significant": true,
+        "min_expected_count": 987.74
+      },
+      "HasCrCard": {
+        "chi2": 0.4713,
+        "dof": 1,
+        "p_value": 0.4924,
+        "cramers_v": 0.0069,
+        "significant": false,
+        "min_expected_count": 599.9
+      },
+      "HighValueFlag": {
+        "chi2": 22.2435,
+        "dof": 1,
+        "p_value": 2.402e-06,
+        "cramers_v": 0.0472,
+        "significant": true,
+        "min_expected_count": 509.25
+      }
+    },
+    "mann_whitney_u": {
+      "CreditScore": {
+        "U": 7839548.0,
+        "p_value": 0.01987,
+        "rank_biserial": -0.0334,
+        "median_churned": 646.0,
+        "median_retained": 653.0,
+        "significant": true
+      },
+      "Age": {
+        "U": 11874649.5,
+        "p_value": 3.21e-230,
+        "rank_biserial": 0.4641,
+        "median_churned": 45.0,
+        "median_retained": 36.0,
+        "significant": true
+      },
+      "Tenure": {
+        "U": 7948575.5,
+        "p_value": 0.1622,
+        "rank_biserial": -0.0199,
+        "median_churned": 5.0,
+        "median_retained": 5.0,
+        "significant": false
+      },
+      "Balance": {
+        "U": 9371186.5,
+        "p_value": 1.116e-28,
+        "rank_biserial": 0.1555,
+        "median_churned": 109349.29,
+        "median_retained": 92072.68,
+        "significant": true
+      },
+      "EstimatedSalary": {
+        "U": 8250768.0,
+        "p_value": 0.2271,
+        "rank_biserial": 0.0173,
+        "median_churned": 102460.84,
+        "median_retained": 99645.04,
+        "significant": false
+      },
+      "BalanceToSalaryRatio": {
+        "U": 9289838.0,
+        "p_value": 2.65e-25,
+        "rank_biserial": 0.1454,
+        "median_churned": 0.8871,
+        "median_retained": 0.7034,
+        "significant": true
+      },
+      "ProductsPerTenure": {
+        "U": 7523380.5,
+        "p_value": 4.153e-07,
+        "rank_biserial": -0.0724,
+        "median_churned": 0.25,
+        "median_retained": 0.25,
+        "significant": true
+      }
+    }
+  },
+  "model": {
+    "features": [
+      "CreditScore",
+      "Age",
+      "Tenure",
+      "Balance",
+      "NumOfProducts",
+      "HasCrCard",
+      "IsActiveMember",
+      "EstimatedSalary",
+      "BalanceToSalaryRatio",
+      "ProductsPerTenure",
+      "IsZeroBalance",
+      "Geography_France",
+      "Geography_Spain",
+      "Geography_Germany",
+      "Gender_Male"
+    ],
+    "excluded_columns": [
+      "BalanceSegment",
+      "CustomerId",
+      "Exited",
+      "HighValueFlag",
+      "Surname",
+      "Year"
+    ],
+    "cv": {
+      "scheme": "Stratified 5-fold CV, isotonic calibration (inner 3-fold) per outer fold",
+      "prevalence_baseline_pr_auc": 0.2037,
+      "calibrated_oof_pooled": {
+        "pr_auc": 0.7009,
+        "roc_auc": 0.8647,
+        "brier": 0.1016
+      },
+      "uncalibrated_oof_pooled": {
+        "pr_auc": 0.7072,
+        "roc_auc": 0.8666,
+        "brier": 0.1009
+      },
+      "calibrated_fold_mean_std": {
+        "pr_auc": {
+          "mean": 0.7038,
+          "std": 0.0176
+        },
+        "roc_auc": {
+          "mean": 0.8656,
+          "std": 0.0085
+        },
+        "brier": {
+          "mean": 0.1016,
+          "std": 0.0026
+        }
+      },
+      "folds": [
+        {
+          "fold": 0,
+          "n_test": 2000,
+          "pr_auc": 0.6997,
+          "roc_auc": 0.8707,
+          "brier": 0.1023
+        },
+        {
+          "fold": 1,
+          "n_test": 2000,
+          "pr_auc": 0.6751,
+          "roc_auc": 0.8516,
+          "brier": 0.1059
+        },
+        {
+          "fold": 2,
+          "n_test": 2000,
+          "pr_auc": 0.7128,
+          "roc_auc": 0.8647,
+          "brier": 0.1003
+        },
+        {
+          "fold": 3,
+          "n_test": 2000,
+          "pr_auc": 0.7195,
+          "roc_auc": 0.8674,
+          "brier": 0.0993
+        },
+        {
+          "fold": 4,
+          "n_test": 2000,
+          "pr_auc": 0.7119,
+          "roc_auc": 0.8734,
+          "brier": 0.1005
+        }
+      ]
+    },
+    "shap": {
+      "note": "TreeExplainer on base LightGBM refit on all rows; log-odds scale. Isotonic calibration is monotone, so feature rankings carry over to calibrated scores.",
+      "expected_value_log_odds": -1.97423,
+      "global_mean_abs_shap": {
+        "Age": 0.80158,
+        "NumOfProducts": 0.75884,
+        "IsActiveMember": 0.41027,
+        "Gender_Male": 0.25783,
+        "Balance": 0.17441,
+        "Geography_Germany": 0.15932,
+        "BalanceToSalaryRatio": 0.1269,
+        "EstimatedSalary": 0.09721,
+        "CreditScore": 0.0949,
+        "Tenure": 0.05275,
+        "ProductsPerTenure": 0.05221,
+        "Geography_France": 0.03371,
+        "HasCrCard": 0.01857,
+        "Geography_Spain": 0.01288,
+        "IsZeroBalance": 0.0085
+      },
+      "global_mean_signed_shap": {
+        "Age": 0.01132,
+        "NumOfProducts": -0.0691,
+        "IsActiveMember": -0.01572,
+        "Gender_Male": 0.00034,
+        "Balance": 0.0085,
+        "Geography_Germany": 0.02617,
+        "BalanceToSalaryRatio": 0.03611,
+        "EstimatedSalary": -0.00159,
+        "CreditScore": 0.00024,
+        "Tenure": 0.00031,
+        "ProductsPerTenure": 0.00043,
+        "Geography_France": 0.00029,
+        "HasCrCard": -4e-05,
+        "Geography_Spain": 0.00131,
+        "IsZeroBalance": 0.00195
+      },
+      "segment_mean_abs_shap": {
+        "Geography": {
+          "France": {
+            "Age": 0.78496,
+            "NumOfProducts": 0.74735,
+            "IsActiveMember": 0.39971,
+            "Gender_Male": 0.26689,
+            "Balance": 0.14605,
+            "BalanceToSalaryRatio": 0.11703,
+            "EstimatedSalary": 0.0997,
+            "CreditScore": 0.09347,
+            "Geography_Germany": 0.08918,
+            "Tenure": 0.05392,
+            "ProductsPerTenure": 0.05362,
+            "Geography_France": 0.03332,
+            "HasCrCard": 0.01971,
+            "IsZeroBalance": 0.00779,
+            "Geography_Spain": 0.0068
+          },
+          "Spain": {
+            "Age": 0.76297,
+            "NumOfProducts": 0.7399,
+            "IsActiveMember": 0.42777,
+            "Gender_Male": 0.26293,
+            "Balance": 0.16593,
+            "BalanceToSalaryRatio": 0.12621,
+            "CreditScore": 0.09487,
+            "EstimatedSalary": 0.09312,
+            "Geography_Germany": 0.08843,
+            "Tenure": 0.05412,
+            "ProductsPerTenure": 0.0496,
+            "Geography_France": 0.02925,
+            "Geography_Spain": 0.02656,
+            "HasCrCard": 0.01986,
+            "IsZeroBalance": 0.0092
+          },
+          "Germany": {
+            "Age": 0.87292,
+            "NumOfProducts": 0.8005,
+            "IsActiveMember": 0.41409,
+            "Geography_Germany": 0.36949,
+            "Balance": 0.23947,
+            "Gender_Male": 0.2347,
+            "BalanceToSalaryRatio": 0.1473,
+            "CreditScore": 0.0978,
+            "EstimatedSalary": 0.09627,
+            "ProductsPerTenure": 0.05196,
+            "Tenure": 0.04905,
+            "Geography_France": 0.03889,
+            "HasCrCard": 0.01503,
+            "Geography_Spain": 0.01154,
+            "IsZeroBalance": 0.00922
+          }
+        },
+        "AgeGroup": {
+          "<30": {
+            "Age": 0.90225,
+            "NumOfProducts": 0.6946,
+            "IsActiveMember": 0.33668,
+            "Gender_Male": 0.25614,
+            "Balance": 0.18363,
+            "Geography_Germany": 0.12996,
+            "BalanceToSalaryRatio": 0.11683,
+            "EstimatedSalary": 0.0955,
+            "CreditScore": 0.08395,
+            "ProductsPerTenure": 0.06188,
+            "Tenure": 0.04915,
+            "Geography_France": 0.04355,
+            "HasCrCard": 0.01908,
+            "Geography_Spain": 0.01319,
+            "IsZeroBalance": 0.00957
+          },
+          "30-45": {
+            "NumOfProducts": 0.76097,
+            "Age": 0.51878,
+            "IsActiveMember": 0.34292,
+            "Gender_Male": 0.26146,
+            "Balance": 0.17393,
+            "Geography_Germany": 0.15806,
+            "BalanceToSalaryRatio": 0.12477,
+            "EstimatedSalary": 0.0958,
+            "CreditScore": 0.09365,
+            "ProductsPerTenure": 0.05236,
+            "Tenure": 0.0482,
+            "Geography_France": 0.03331,
+            "HasCrCard": 0.01643,
+            "Geography_Spain": 0.01158,
+            "IsZeroBalance": 0.00896
+          },
+          "46-60": {
+            "Age": 1.68234,
+            "NumOfProducts": 0.84256,
+            "IsActiveMember": 0.59111,
+            "Gender_Male": 0.25094,
+            "Geography_Germany": 0.19404,
+            "Balance": 0.17332,
+            "BalanceToSalaryRatio": 0.14015,
+            "CreditScore": 0.10911,
+            "EstimatedSalary": 0.10737,
+            "Tenure": 0.07028,
+            "ProductsPerTenure": 0.04363,
+            "Geography_France": 0.02896,
+            "HasCrCard": 0.02385,
+            "Geography_Spain": 0.01694,
+            "IsZeroBalance": 0.00624
+          },
+          "60+": {
+            "Age": 1.12729,
+            "IsActiveMember": 0.93551,
+            "NumOfProducts": 0.66022,
+            "Gender_Male": 0.23943,
+            "Geography_Germany": 0.15695,
+            "Balance": 0.15223,
+            "BalanceToSalaryRatio": 0.14417,
+            "CreditScore": 0.10006,
+            "EstimatedSalary": 0.0862,
+            "Tenure": 0.06451,
+            "ProductsPerTenure": 0.04639,
+            "HasCrCard": 0.02694,
+            "Geography_France": 0.02116,
+            "Geography_Spain": 0.01497,
+            "IsZeroBalance": 0.00643
+          }
+        },
+        "CreditScoreBand": {
+          "Low": {
+            "Age": 0.83294,
+            "NumOfProducts": 0.74935,
+            "IsActiveMember": 0.40138,
+            "Gender_Male": 0.25084,
+            "Balance": 0.17342,
+            "Geography_Germany": 0.15499,
+            "CreditScore": 0.13182,
+            "BalanceToSalaryRatio": 0.12315,
+            "EstimatedSalary": 0.11283,
+            "Tenure": 0.05678,
+            "ProductsPerTenure": 0.04721,
+            "Geography_France": 0.03261,
+            "HasCrCard": 0.02072,
+            "Geography_Spain": 0.01192,
+            "IsZeroBalance": 0.00776
+          },
+          "Medium": {
+            "Age": 0.78961,
+            "NumOfProducts": 0.7608,
+            "IsActiveMember": 0.412,
+            "Gender_Male": 0.2603,
+            "Balance": 0.17471,
+            "Geography_Germany": 0.15727,
+            "BalanceToSalaryRatio": 0.12739,
+            "EstimatedSalary": 0.0898,
+            "CreditScore": 0.07112,
+            "Tenure": 0.05338,
+            "ProductsPerTenure": 0.05094,
+            "Geography_France": 0.03396,
+            "HasCrCard": 0.01636,
+            "Geography_Spain": 0.01331,
+            "IsZeroBalance": 0.00858
+          },
+          "High": {
+            "Age": 0.79888,
+            "NumOfProducts": 0.76475,
+            "IsActiveMember": 0.41616,
+            "Gender_Male": 0.25907,
+            "Balance": 0.17477,
+            "Geography_Germany": 0.17106,
+            "BalanceToSalaryRatio": 0.13013,
+            "CreditScore": 0.1214,
+            "EstimatedSalary": 0.10029,
+            "ProductsPerTenure": 0.06238,
+            "Tenure": 0.04576,
+            "Geography_France": 0.03431,
+            "HasCrCard": 0.02267,
+            "Geography_Spain": 0.01277,
+            "IsZeroBalance": 0.00917
+          }
+        },
+        "TenureGroup": {
+          "New": {
+            "Age": 0.83699,
+            "NumOfProducts": 0.74515,
+            "IsActiveMember": 0.40268,
+            "Gender_Male": 0.24913,
+            "Balance": 0.17657,
+            "Geography_Germany": 0.15811,
+            "BalanceToSalaryRatio": 0.12713,
+            "ProductsPerTenure": 0.10534,
+            "CreditScore": 0.10198,
+            "EstimatedSalary": 0.09512,
+            "Tenure": 0.06611,
+            "Geography_France": 0.03252,
+            "HasCrCard": 0.01674,
+            "Geography_Spain": 0.01275,
+            "IsZeroBalance": 0.00833
+          },
+          "Mid-term": {
+            "Age": 0.79373,
+            "NumOfProducts": 0.7661,
+            "IsActiveMember": 0.40989,
+            "Gender_Male": 0.25462,
+            "Balance": 0.17359,
+            "Geography_Germany": 0.15612,
+            "BalanceToSalaryRatio": 0.13001,
+            "EstimatedSalary": 0.09763,
+            "CreditScore": 0.09218,
+            "Geography_France": 0.03354,
+            "ProductsPerTenure": 0.03175,
+            "Tenure": 0.02801,
+            "HasCrCard": 0.0189,
+            "Geography_Spain": 0.01318,
+            "IsZeroBalance": 0.00842
+          },
+          "Long-term": {
+            "Age": 0.78538,
+            "NumOfProducts": 0.76034,
+            "IsActiveMember": 0.41607,
+            "Gender_Male": 0.26761,
+            "Balance": 0.17381,
+            "Geography_Germany": 0.16378,
+            "BalanceToSalaryRatio": 0.12323,
+            "EstimatedSalary": 0.09822,
+            "CreditScore": 0.09297,
+            "Tenure": 0.0712,
+            "ProductsPerTenure": 0.03768,
+            "Geography_France": 0.03473,
+            "HasCrCard": 0.01951,
+            "Geography_Spain": 0.01264,
+            "IsZeroBalance": 0.0087
+          }
+        },
+        "BalanceSegment": {
+          "Zero-balance": {
+            "NumOfProducts": 1.03506,
+            "Age": 0.74525,
+            "IsActiveMember": 0.39009,
+            "Gender_Male": 0.2819,
+            "Balance": 0.15396,
+            "BalanceToSalaryRatio": 0.13667,
+            "EstimatedSalary": 0.09796,
+            "CreditScore": 0.09541,
+            "ProductsPerTenure": 0.06069,
+            "Tenure": 0.05344,
+            "Geography_Germany": 0.02773,
+            "Geography_France": 0.02389,
+            "HasCrCard": 0.02339,
+            "IsZeroBalance": 0.00948,
+            "Geography_Spain": 0.00849
+          },
+          "Low-balance": {
+            "Age": 0.85211,
+            "NumOfProducts": 0.60566,
+            "IsActiveMember": 0.42063,
+            "Gender_Male": 0.24978,
+            "Geography_Germany": 0.23382,
+            "Balance": 0.19709,
+            "BalanceToSalaryRatio": 0.11681,
+            "CreditScore": 0.09739,
+            "EstimatedSalary": 0.09406,
+            "Tenure": 0.05531,
+            "ProductsPerTenure": 0.04757,
+            "Geography_France": 0.04537,
+            "HasCrCard": 0.01779,
+            "Geography_Spain": 0.01462,
+            "IsZeroBalance": 0.00796
+          },
+          "High-balance": {
+            "Age": 0.81489,
+            "NumOfProducts": 0.59897,
+            "IsActiveMember": 0.42279,
+            "Gender_Male": 0.23861,
+            "Geography_Germany": 0.23396,
+            "Balance": 0.17492,
+            "BalanceToSalaryRatio": 0.12592,
+            "EstimatedSalary": 0.09952,
+            "CreditScore": 0.09185,
+            "Tenure": 0.04942,
+            "ProductsPerTenure": 0.04723,
+            "Geography_France": 0.03317,
+            "Geography_Spain": 0.01612,
+            "HasCrCard": 0.0139,
+            "IsZeroBalance": 0.00792
+          }
+        }
+      }
+    },
+    "retention_threshold_default": {
+      "assumptions": {
+        "offer_cost_eur": 50.0,
+        "save_rate": 0.3,
+        "deposit_revenue_rate": 0.02,
+        "evaluation": "back-test on out-of-fold calibrated probabilities"
+      },
+      "threshold": 0.09,
+      "n_targeted": 5295,
+      "churners_reached": 1836,
+      "recall": 0.9013,
+      "precision": 0.3467,
+      "saved_balance_eur": 50771987.82,
+      "saved_revenue_eur": 1015439.7564,
+      "campaign_cost_eur": 264750.0,
+      "net_saved_revenue_eur": 750689.7564
+    }
+  }
+}
